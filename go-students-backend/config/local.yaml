@@ -1,0 +1,13 @@
+env: "dev" # dev, prod, local
+
+pg:
+  user: ${PG_USER}
+  password: ${PG_PASSWORD}
+  host: ${PG_HOST}
+  port: ${PG_PORT}
+  database: ${PG_DATABASE}
+
+http_server:
+  address: ":8080"
+  timeout: 4s
+  idle_timeout: 60s
