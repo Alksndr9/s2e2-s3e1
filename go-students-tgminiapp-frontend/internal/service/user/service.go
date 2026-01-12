@@ -2,12 +2,14 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/mail"
 	"regexp"
 	"s2e2-s3e1/go-students-tgminiapp-frontend/internal/domain"
 	repository "s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/user"
 	"strings"
+	"time"
 
 	"go.uber.org/zap"
 	"golang.org/x/crypto/bcrypt"
@@ -52,6 +54,34 @@ func (s *UserService) GetUsersOrderBy(order int) ([]domain.User, error) {
 	return s.repo.GetAllUsersOrdered(order)
 }
 
+func (s *UserService) GetUsersWithFilterOrdered(
+	order int,
+	searchQuery, role string,
+	createdFrom *time.Time,
+	createdTo *time.Time,
+	loginFrom *time.Time,
+	loginTo *time.Time,
+) ([]domain.User, error) {
+	var dbRole string
+	switch role {
+	case "Студент":
+		dbRole = "student"
+	case "Преподаватель":
+		dbRole = "teacher"
+	case "Админ":
+		dbRole = "admin"
+	}
+	return s.repo.GetUsersWithFilterOrdered(
+		order,
+		searchQuery,
+		dbRole,
+		createdFrom,
+		createdTo,
+		loginFrom,
+		loginTo,
+	)
+}
+
 func (s *UserService) GetUserByID(id uint64) (*domain.User, error) {
 	return s.repo.GetUserByID(context.Background(), id)
 }
@@ -72,6 +102,10 @@ func (s *UserService) UpdateUser(id uint64, user *domain.User) error {
 	user.PasswordHash = hashPassword
 
 	return s.repo.UpdateUser(context.Background(), id, user)
+}
+
+func (s *UserService) DeleteUser(id uint64) error {
+	return s.repo.DeleteUser(context.Background(), id)
 }
 
 func (s *UserService) CreateUser(username, password, email, phone, role string) error {
@@ -96,6 +130,25 @@ func (s *UserService) CreateUser(username, password, email, phone, role string) 
 		Role:         dbRole,
 	}
 	return s.repo.SaveUser(context.Background(), user)
+}
+
+func (s *UserService) ParseUsersFromJSON(jsonData string) error {
+
+	var users []*domain.User
+	err := json.Unmarshal([]byte(jsonData), &users)
+	if err != nil {
+		return fmt.Errorf("ошибка парсинга JSON: %w", err)
+	}
+	fmt.Println(users)
+
+	for _, user := range users {
+		err := s.repo.SaveUser(context.Background(), user)
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
 
 func (s *UserService) ValidateEmail(email string) (string, error) {

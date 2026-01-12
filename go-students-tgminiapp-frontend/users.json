@@ -1,0 +1,37 @@
+[
+  {
+    "username": "ivan_204",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "ivan.ivanov3@example.com",
+    "phone_number": "+79123455789",
+    "role": "student"
+  },
+  {
+    "username": "petrov_teacher",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "a.petrov@university.edu",
+    "phone_number": "+79261234567",
+    "role": "teacher"
+  },
+  {
+    "username": "Admin Admin Admin",
+    "password": "$2a$10$VerySecureHashForAdmin123456789012345678901234567890",
+    "email": "admin@schedule.local",
+    "phone_number": "+79196420390",
+    "role": "admin"
+  },
+  {
+    "username": "ivan_205",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "ivan.ivanov205@example.com",
+    "phone_number": "+79123455789",
+    "role": "student"
+  },
+  {
+    "username": "ivan_206",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "ivan.ivanov206@example.com",
+    "phone_number": "+79123455789",
+    "role": "student"
+  }
+]

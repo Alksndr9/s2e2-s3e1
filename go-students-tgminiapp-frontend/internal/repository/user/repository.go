@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"time"
 
 	"s2e2-s3e1/go-students-tgminiapp-frontend/internal/domain"
 	"s2e2-s3e1/go-students-tgminiapp-frontend/internal/infrastructure/db/pgxutils"
@@ -190,7 +191,21 @@ func (r *Repo) GetAllUsersOrdered(order int) ([]domain.User, error) {
 
 	switch abs {
 	case 1:
-		columnName = "ID"
+		columnName = "id"
+	case 2:
+		columnName = "username"
+	case 3:
+		columnName = "email"
+	case 4:
+		columnName = "phone_number"
+	case 5:
+		columnName = "role"
+	case 6:
+		columnName = "created_at"
+	case 7:
+		columnName = "last_login"
+	case 8:
+		columnName = "password_hash"
 	}
 
 	var query string
@@ -212,6 +227,87 @@ func (r *Repo) GetAllUsersOrdered(order int) ([]domain.User, error) {
 	)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", op, err)
+	}
+
+	return users, nil
+}
+
+func (r *Repo) GetUsersWithFilterOrdered(
+	order int,
+	searchQuery, role string,
+	createdFrom *time.Time,
+	createdTo *time.Time,
+	loginFrom *time.Time,
+	loginTo *time.Time,
+) ([]domain.User, error) {
+	query := `
+				SELECT * FROM users
+				WHERE (
+					(
+						$1 = ''
+						OR (
+							username ILIKE '%' || $1 || '%'
+							OR email ILIKE '%' || $1 || '%'
+							OR phone_number ILIKE '%' || $1 || '%'
+							OR CAST(id AS TEXT) ILIKE '%' || $1 || '%'
+						)
+					)
+					AND ($2 = '' OR role = $2)
+					AND ($3::TIMESTAMPTZ IS NULL OR created_at >= $3)
+					AND ($4::TIMESTAMPTZ IS NULL OR created_at <= $4)
+					AND ($5::TIMESTAMPTZ IS NULL OR last_login >= $5)
+					AND ($6::TIMESTAMPTZ IS NULL OR last_login <= $6)
+				)
+			`
+
+	var columnName string
+	abs := int(math.Abs(float64(order)))
+
+	switch abs {
+	case 1:
+		columnName = "id"
+	case 2:
+		columnName = "username"
+	case 3:
+		columnName = "email"
+	case 4:
+		columnName = "phone_number"
+	case 5:
+		columnName = "role"
+	case 6:
+		columnName = "created_at"
+	case 7:
+		columnName = "last_login"
+	case 8:
+		columnName = "password_hash"
+	}
+
+	if order > 0 {
+		query = fmt.Sprintf("%s ORDER BY %s", query, columnName)
+	} else {
+		query = fmt.Sprintf("%s ORDER BY %s DESC", query, columnName)
+	}
+
+	rows, err := r.db.Query(
+		context.Background(),
+		query,
+		searchQuery,
+		role,
+		createdFrom,
+		createdTo,
+		loginFrom,
+		loginTo,
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	users, err := pgx.CollectRows(
+		rows,
+		pgx.RowToStructByName[domain.User],
+	)
+	if err != nil {
+		return nil, fmt.Errorf("%w", err)
 	}
 
 	return users, nil

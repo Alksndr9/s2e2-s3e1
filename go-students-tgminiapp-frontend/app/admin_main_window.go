@@ -2,15 +2,18 @@ package app
 
 import (
 	"fmt"
+	"image/color"
+	"os"
+	"time"
 
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/data/validation"
 	"fyne.io/fyne/v2/dialog"
+	"fyne.io/fyne/v2/layout"
 	"fyne.io/fyne/v2/widget"
 )
-
-var order = 1
 
 const (
 	EmailRegex    = `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`
@@ -21,34 +24,60 @@ const (
 
 func (a *App) ShowAdminMainWindow() {
 	window := a.FyneApp.NewWindow("Расписание")
-	window.Resize(fyne.NewSize(1900, 1000))
+	window.Resize(fyne.NewSize(1700, 1000))
 
-	button := widget.NewButton("Пользователи", func() {
+	usersButton := widget.NewButton("Пользователи", func() {
 		window.Close()
-		a.ShowAdminUsersWindow()
+		a.ShowAdminUsersWindow(1, "", "", nil, nil, nil, nil)
 	})
 
+	groupsButton := widget.NewButton("Группы", func() {})
+	subjectButton := widget.NewButton("Предметы", func() {})
+	scheduleItemButton := widget.NewButton("Расписание", func() {})
+
 	content := container.NewBorder(
-		nil,    // Верхний элемент
-		button, // Нижний элемент
-		nil,    // Левый элемент
-		nil,    // Правый элемент
+		nil, // Верхний элемент
+		nil, // Нижний элемент
+		nil, // Левый элемент
+		nil, // Правый элемент
+		container.NewVBox(
+			usersButton,
+			subjectButton,
+			groupsButton,
+			scheduleItemButton,
+		),
 	)
 
 	window.SetContent(content)
 	window.Show()
 }
 
-func (a *App) ShowAdminUsersWindow() {
+func (a *App) ShowAdminUsersWindow(
+	order int,
+	searchQuery, role string,
+	createdFrom *time.Time,
+	createdTo *time.Time,
+	loginFrom *time.Time,
+	loginTo *time.Time,
+) {
 	emailValidator := validation.NewRegexp(EmailRegex, "Некорректный email")
 	passwordValidator := validation.NewRegexp(passwordRegex, "Некорректный пароль")
 	FIOValidator := validation.NewRegexp(FIORegex, "Некорректное ФИО")
 	phonevalidator := validation.NewRegexp(PhoneRegex, "Некорректный номер телефона")
 
 	window := a.FyneApp.NewWindow("Расписание")
-	window.Resize(fyne.NewSize(1900, 1000))
+	window.Resize(fyne.NewSize(1700, 1000))
 
-	data, err := a.userService.GetUsersOrderBy(order)
+	data, err := a.userService.GetUsersWithFilterOrdered(
+		order,
+		searchQuery,
+		role,
+		createdFrom,
+		createdTo,
+		loginFrom,
+		loginTo,
+	)
+
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -79,19 +108,68 @@ func (a *App) ShowAdminUsersWindow() {
 						label.SetText("ID")
 					}
 				case 2:
-					label.SetText("ФИО")
+					switch order {
+					case 2:
+						label.SetText("ФИО ↓")
+					case -2:
+						label.SetText("ФИО ↑")
+					default:
+						label.SetText("ФИО")
+					}
 				case 3:
-					label.SetText("Почта")
+					switch order {
+					case 3:
+						label.SetText("Почта ↓")
+					case -3:
+						label.SetText("Почта ↑")
+					default:
+						label.SetText("Почта")
+					}
 				case 4:
-					label.SetText("Номер телефона")
+					switch order {
+					case 4:
+						label.SetText("Номер телефона ↓")
+					case -4:
+						label.SetText("Номер телефона ↑")
+					default:
+						label.SetText("Номер телефона")
+					}
 				case 5:
-					label.SetText("Роль")
+					switch order {
+					case 5:
+						label.SetText("Роль ↓")
+					case -5:
+						label.SetText("Роль ↑")
+					default:
+						label.SetText("Роль")
+					}
 				case 6:
-					label.SetText("Дата и время создания")
+					switch order {
+					case 6:
+						label.SetText("Дата и время создания ↓")
+					case -6:
+						label.SetText("Дата и время создания ↑")
+					default:
+						label.SetText("Дата и время создания")
+					}
 				case 7:
-					label.SetText("Время последнего входа")
+					switch order {
+					case 7:
+						label.SetText("Время последнего входа ↓")
+					case -7:
+						label.SetText("Время последнего входа ↑")
+					default:
+						label.SetText("Время последнего входа")
+					}
 				case 8:
-					label.SetText("Хэш пароля")
+					switch order {
+					case 8:
+						label.SetText("Хэш пароля ↓")
+					case -8:
+						label.SetText("Хэш пароля ↑")
+					default:
+						label.SetText("Хэш пароля")
+					}
 				}
 
 			} else {
@@ -113,7 +191,11 @@ func (a *App) ShowAdminUsersWindow() {
 				case 6:
 					label.SetText(user.CreatedAt.Format("2006-01-02 15:04:05"))
 				case 7:
-					label.SetText(user.CreatedAt.Format("2006-01-02 15:04:05"))
+					if user.LastLogin != nil {
+						label.SetText(user.LastLogin.Format("2006-01-02 15:04:05"))
+					} else {
+						label.SetText("NULL")
+					}
 				case 8:
 					label.SetText(user.PasswordHash)
 				}
@@ -143,6 +225,32 @@ func (a *App) ShowAdminUsersWindow() {
 			roleUpdateEntry := widget.NewSelectEntry([]string{"Студент", "Преподаватель"})
 
 			switch id.Col {
+			case 1:
+				form := dialog.NewConfirm(
+					"Удаление пользователя",
+					"Вы уверены что хотите удалить пользователя?",
+					func(b bool) {
+						if b {
+							err := a.userService.DeleteUser(user.ID)
+							if err != nil {
+								return
+							}
+							window.Close()
+							a.ShowAdminUsersWindow(
+								order,
+								searchQuery,
+								role,
+								createdFrom,
+								createdTo,
+								loginFrom,
+								loginTo,
+							)
+						}
+					},
+					window,
+				)
+				form.Show()
+				form.Resize(fyne.NewSize(500, 300))
 			case 2:
 				form := dialog.NewForm(
 					"Редактирование ФИО пользователя",
@@ -159,7 +267,15 @@ func (a *App) ShowAdminUsersWindow() {
 								return
 							}
 							window.Close()
-							a.ShowAdminUsersWindow()
+							a.ShowAdminUsersWindow(
+								order,
+								searchQuery,
+								role,
+								createdFrom,
+								createdTo,
+								loginFrom,
+								loginTo,
+							)
 						}
 					},
 					window,
@@ -182,7 +298,14 @@ func (a *App) ShowAdminUsersWindow() {
 								return
 							}
 							window.Close()
-							a.ShowAdminUsersWindow()
+							a.ShowAdminUsersWindow(
+								order,
+								searchQuery,
+								role,
+								createdFrom,
+								createdTo,
+								loginFrom,
+								loginTo)
 						}
 					},
 					window,
@@ -205,7 +328,14 @@ func (a *App) ShowAdminUsersWindow() {
 								return
 							}
 							window.Close()
-							a.ShowAdminUsersWindow()
+							a.ShowAdminUsersWindow(
+								order,
+								searchQuery,
+								role,
+								createdFrom,
+								createdTo,
+								loginFrom,
+								loginTo)
 						}
 					},
 					window,
@@ -228,7 +358,14 @@ func (a *App) ShowAdminUsersWindow() {
 								return
 							}
 							window.Close()
-							a.ShowAdminUsersWindow()
+							a.ShowAdminUsersWindow(
+								order,
+								searchQuery,
+								role,
+								createdFrom,
+								createdTo,
+								loginFrom,
+								loginTo)
 						}
 					},
 					window,
@@ -251,7 +388,14 @@ func (a *App) ShowAdminUsersWindow() {
 								return
 							}
 							window.Close()
-							a.ShowAdminUsersWindow()
+							a.ShowAdminUsersWindow(
+								order,
+								searchQuery,
+								role,
+								createdFrom,
+								createdTo,
+								loginFrom,
+								loginTo)
 						}
 					},
 					window,
@@ -267,9 +411,60 @@ func (a *App) ShowAdminUsersWindow() {
 				} else {
 					order = 1
 				}
+			case 2:
+				if order == 2 {
+					order = -2
+				} else {
+					order = 2
+				}
+			case 3:
+				if order == 3 {
+					order = -3
+				} else {
+					order = 3
+				}
+			case 4:
+				if order == 4 {
+					order = -4
+				} else {
+					order = 4
+				}
+			case 5:
+				if order == 5 {
+					order = -5
+				} else {
+					order = 5
+				}
+			case 6:
+				if order == 6 {
+					order = -6
+				} else {
+					order = 6
+				}
+			case 7:
+				if order == 7 {
+					order = -7
+				} else {
+					order = 7
+				}
+			case 8:
+				if order == 8 {
+					order = -8
+				} else {
+					order = 8
+				}
+
 			}
 			window.Close()
-			a.ShowAdminUsersWindow()
+			a.ShowAdminUsersWindow(
+				order,
+				searchQuery,
+				role,
+				createdFrom,
+				createdTo,
+				loginFrom,
+				loginTo,
+			)
 		}
 	}
 
@@ -319,22 +514,144 @@ func (a *App) ShowAdminUsersWindow() {
 						return
 					}
 					window.Close()
-					a.ShowAdminUsersWindow()
+					a.ShowAdminUsersWindow(
+						order,
+						searchQuery,
+						role,
+						createdFrom,
+						createdTo,
+						loginFrom,
+						loginTo)
 				}
 			},
 			window,
 		)
 
-		form.Show()
+		newUsersDialog := dialog.NewCustom(
+			"Создание новых пользователей",
+			"❌",
+			&widget.Menu{Items: []fyne.CanvasObject{
+				widget.NewButton("Создать одного пользователя", func() {
+					form.Show()
+				}),
+				widget.NewButton("Импорт данных пользователей", func() {
+					dialog.ShowFileOpen(func(reader fyne.URIReadCloser, err error) {
+						if err != nil || reader == nil {
+							return
+						}
+						defer reader.Close()
+
+						data, err := os.ReadFile(reader.URI().Path())
+						if err != nil {
+							dialog.ShowError(err, window)
+							return
+						}
+
+						if err := a.userService.ParseUsersFromJSON(string(data)); err != nil {
+							dialog.ShowError(err, window)
+						} else {
+							dialog.ShowInformation("Успех", "Импорт завершён успешно", window)
+							window.Close()
+
+							a.ShowAdminUsersWindow(
+								order,
+								"",
+								"",
+								nil,
+								nil,
+								nil,
+								nil,
+							)
+						}
+
+					}, window)
+
+				}),
+				widget.NewButton("Экспорт данных пользователей", func() {}),
+			},
+			},
+			window,
+		)
+
+		newUsersDialog.Show()
 		form.Resize(fyne.NewSize(500, 300))
 	})
 	button.Importance = widget.HighImportance
 
+	searchEntry := widget.NewEntry()
+	searchEntry.SetPlaceHolder("Поиск")
+
+	filterRoleEntry := widget.NewSelectEntry([]string{"Админ", "Студент", "Преподаватель"})
+	filterRoleEntry.SetPlaceHolder("Роль")
+
+	filterCreateText := canvas.NewText("\t\tСоздан", color.Black)
+	filterLeftCreateEntry := widget.NewDateEntry()
+	filterLeftCreateEntry.SetPlaceHolder("c")
+	filterRightCreateEntry := widget.NewDateEntry()
+	filterRightCreateEntry.SetPlaceHolder("по")
+
+	filterLoginText := canvas.NewText("\t\tОнлайн", color.Black)
+	filterLeftLoginEntry := widget.NewDateEntry()
+	filterLeftLoginEntry.SetPlaceHolder("c")
+	filterRightLoginEntry := widget.NewDateEntry()
+	filterRightLoginEntry.SetPlaceHolder("по")
+
+	searchButton := widget.NewButton("🔍", func() {
+		searchText := searchEntry.Text
+		roleText := filterRoleEntry.Text
+		filterCreatedFrom := filterLeftCreateEntry.Date
+		filterCreatedTo := filterRightCreateEntry.Date
+		filterLoginFrom := filterLeftLoginEntry.Date
+		filterLoginTo := filterRightLoginEntry.Date
+
+		window.Close()
+
+		a.ShowAdminUsersWindow(
+			order,
+			searchText,
+			roleText,
+			filterCreatedFrom,
+			filterCreatedTo,
+			filterLoginFrom,
+			filterLoginTo,
+		)
+	})
+	searchButton.Importance = widget.SuccessImportance
+
+	noFilterButton := widget.NewButton("❌", func() {
+		window.Close()
+		a.ShowAdminUsersWindow(
+			order,
+			"",
+			"",
+			nil,
+			nil,
+			nil,
+			nil,
+		)
+	})
+	searchButton.Importance = widget.LowImportance
+
 	content := container.NewBorder(
-		nil,    // Верхний элемент
-		button, // Нижний элемент
-		nil,    // Левый элемент
-		nil,    // Правый элемент
+		container.NewBorder(
+			nil,
+			nil,
+			button,
+			container.New(
+				layout.NewAdaptiveGridLayout(2),
+				searchButton,
+				noFilterButton,
+			),
+			container.New(
+				layout.NewAdaptiveGridLayout(8),
+				searchEntry,
+				filterRoleEntry,
+				filterCreateText, filterLeftCreateEntry, filterRightCreateEntry,
+				filterLoginText, filterLeftLoginEntry, filterRightLoginEntry,
+			)), // Верхний элемент
+		nil, // Нижний элемент
+		nil, // Левый элемент
+		nil, // Правый элемент
 		list,
 	)
 

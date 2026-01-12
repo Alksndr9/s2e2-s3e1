@@ -15,6 +15,6 @@ type App struct {
 func NewApp(service *service.UserService) *App {
 	return &App{
 		userService: service,
-		FyneApp:     app.New(),
+		FyneApp:     app.NewWithID("com.schedule.studentmanager"),
 	}
 }
