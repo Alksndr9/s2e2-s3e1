@@ -54,6 +54,22 @@ func (s *UserService) GetUsersOrderBy(order int) ([]domain.User, error) {
 	return s.repo.GetAllUsersOrdered(order)
 }
 
+func (s *UserService) GetStudentsByGroup(code string) ([]domain.UserWithGroup, error) {
+	return s.repo.GetStudentByGroup(code)
+}
+
+func (s *UserService) GetStudentsWithoutGroup() ([]domain.UserWithGroup, error) {
+	return s.repo.GetStudentWithoutGoup()
+}
+
+func (s *UserService) GetUserByEmail(email string) (*domain.User, error) {
+	return s.repo.GetUserByEmail(context.Background(), email)
+}
+
+func (s *UserService) GetAllTeachers() ([]domain.User, error) {
+	return s.repo.GetAllTeachers()
+}
+
 func (s *UserService) GetUsersWithFilterOrdered(
 	order int,
 	searchQuery, role string,
@@ -61,7 +77,7 @@ func (s *UserService) GetUsersWithFilterOrdered(
 	createdTo *time.Time,
 	loginFrom *time.Time,
 	loginTo *time.Time,
-) ([]domain.User, error) {
+) ([]domain.UserWithGroup, error) {
 	var dbRole string
 	switch role {
 	case "Студент":
@@ -108,7 +124,7 @@ func (s *UserService) DeleteUser(id uint64) error {
 	return s.repo.DeleteUser(context.Background(), id)
 }
 
-func (s *UserService) CreateUser(username, password, email, phone, role string) error {
+func (s *UserService) CreateUser(username, password, email, phone, role string, group_id *uint64) error {
 	var dbRole string
 	switch role {
 	case "Студент":
@@ -127,13 +143,13 @@ func (s *UserService) CreateUser(username, password, email, phone, role string) 
 		PasswordHash: hashPassword,
 		Email:        email,
 		PhoneNumber:  phone,
+		GroupID:      group_id,
 		Role:         dbRole,
 	}
 	return s.repo.SaveUser(context.Background(), user)
 }
 
 func (s *UserService) ParseUsersFromJSON(jsonData string) error {
-
 	var users []*domain.User
 	err := json.Unmarshal([]byte(jsonData), &users)
 	if err != nil {

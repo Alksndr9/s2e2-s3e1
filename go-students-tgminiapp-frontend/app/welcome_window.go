@@ -42,6 +42,9 @@ func (a *App) ShowWelcomeWindow() {
 		}
 		fmt.Println(resp)
 
+		// Устанавливаем текущего пользователя
+		a.SetCurrentUser(resp)
+
 		role = resp.Role
 
 		welcomeWindow.Close()

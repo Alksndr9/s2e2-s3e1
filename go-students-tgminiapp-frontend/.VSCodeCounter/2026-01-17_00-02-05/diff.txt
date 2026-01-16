@@ -1,0 +1,59 @@
+Date : 2026-01-17 00:02:05
+Directory : /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend
+Total : 19 files,  3264 codes, 44 comments, 202 blanks, all 3510 lines
+
+Languages
++----------+------------+------------+------------+------------+------------+
+| language | files      | code       | comment    | blank      | total      |
++----------+------------+------------+------------+------------+------------+
+| Go       |         15 |      2,316 |         44 |        183 |      2,543 |
+| JSON     |          4 |        948 |          0 |         19 |        967 |
++----------+------------+------------+------------+------------+------------+
+
+Directories
++--------------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                                                 | files      | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                                                    |         19 |      3,264 |         44 |        202 |      3,510 |
+| . (Files)                                                                                                                            |          4 |        948 |          0 |         19 |        967 |
+| app                                                                                                                                  |          5 |      1,747 |         25 |         84 |      1,856 |
+| cmd                                                                                                                                  |          1 |          4 |          0 |          0 |          4 |
+| internal                                                                                                                             |          9 |        565 |         19 |         99 |        683 |
+| internal/domain                                                                                                                      |          1 |         12 |          0 |          1 |         13 |
+| internal/repository                                                                                                                  |          4 |        270 |         10 |         56 |        336 |
+| internal/repository/groups                                                                                                           |          1 |         22 |          0 |          7 |         29 |
+| internal/repository/schedule_item                                                                                                    |          1 |        183 |          4 |         32 |        219 |
+| internal/repository/subjetcs                                                                                                         |          1 |         57 |          3 |         16 |         76 |
+| internal/repository/user                                                                                                             |          1 |          8 |          3 |          1 |         12 |
+| internal/service                                                                                                                     |          4 |        283 |          9 |         42 |        334 |
+| internal/service/groups                                                                                                              |          1 |         19 |          0 |          4 |         23 |
+| internal/service/schedule_item                                                                                                       |          1 |        232 |          9 |         32 |        273 |
+| internal/service/subjetcs                                                                                                            |          1 |         32 |          0 |          7 |         39 |
+| internal/service/user                                                                                                                |          1 |          0 |          0 |         -1 |         -1 |
++--------------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++--------------------------------------------------------------------------------------------------------------------------------------+----------+------------+------------+------------+------------+
+| filename                                                                                                                             | language | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------------------------------------------------------------------+----------+------------+------------+------------+------------+
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/app/admin_main_window.go                        | Go       |      1,265 |          2 |         30 |      1,297 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/app/app.go                                      | Go       |         11 |          0 |          2 |         13 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/app/student_main_window.go                      | Go       |        235 |         11 |         25 |        271 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/app/teacher_main_window.go                      | Go       |        235 |         11 |         26 |        272 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/app/welcome_window.go                           | Go       |          1 |          1 |          1 |          3 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/cmd/main.go                                     | Go       |          4 |          0 |          0 |          4 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/groups.json                                     | JSON     |          6 |          0 |          1 |          7 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/domain/entity.go                       | Go       |         12 |          0 |          1 |         13 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/groups/repository.go        | Go       |         22 |          0 |          7 |         29 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/schedule_item/repository.go | Go       |        183 |          4 |         32 |        219 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/subjetcs/repository.go      | Go       |         57 |          3 |         16 |         76 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/user/repository.go          | Go       |          8 |          3 |          1 |         12 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/groups/service.go              | Go       |         19 |          0 |          4 |         23 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/schedule_item/service.go       | Go       |        232 |          9 |         32 |        273 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/subjetcs/service.go            | Go       |         32 |          0 |          7 |         39 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/user/service.go                | Go       |          0 |          0 |         -1 |         -1 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/schedule_items.json                             | JSON     |        242 |          0 |         16 |        258 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/subjects.json                                   | JSON     |         12 |          0 |          1 |         13 |
+| /Users/aleksandr/go/src/gitgub.com/Alksndr9/s2e2-s3e1/go-students-tgminiapp-frontend/users.json                                      | JSON     |        688 |          0 |          1 |        689 |
+| Total                                                                                                                                |          |      3,264 |         44 |        202 |      3,510 |
++--------------------------------------------------------------------------------------------------------------------------------------+----------+------------+------------+------------+------------+

@@ -12,6 +12,7 @@ func UserArgs(user *domain.User) pgx.NamedArgs {
 		"password_hash": user.PasswordHash,
 		"email":         user.Email,
 		"phone_number":  user.PhoneNumber,
+		"group_id":      user.GroupID,
 		"role":          user.Role,
 	}
 }

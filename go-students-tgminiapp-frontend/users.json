@@ -1,37 +1,730 @@
 [
   {
-    "username": "ivan_204",
-    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
-    "email": "ivan.ivanov3@example.com",
-    "phone_number": "+79123455789",
-    "role": "student"
-  },
-  {
-    "username": "petrov_teacher",
-    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
-    "email": "a.petrov@university.edu",
-    "phone_number": "+79261234567",
-    "role": "teacher"
-  },
-  {
-    "username": "Admin Admin Admin",
+    "username": "admin123",
     "password": "$2a$10$VerySecureHashForAdmin123456789012345678901234567890",
     "email": "admin@schedule.local",
     "phone_number": "+79196420390",
+    "group_id": null,
     "role": "admin"
   },
   {
-    "username": "ivan_205",
+    "username": "teacher_1",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher1@university.edu",
+    "phone_number": "+79261000001",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_2",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher2@university.edu",
+    "phone_number": "+79261000002",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_3",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher3@university.edu",
+    "phone_number": "+79261000003",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_4",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher4@university.edu",
+    "phone_number": "+79261000004",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_5",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher5@university.edu",
+    "phone_number": "+79261000005",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_6",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher6@university.edu",
+    "phone_number": "+79261000006",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_7",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher7@university.edu",
+    "phone_number": "+79261000007",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_8",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher8@university.edu",
+    "phone_number": "+79261000008",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_9",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher9@university.edu",
+    "phone_number": "+79261000009",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "teacher_10",
+    "password": "$2a$10$LZxkF9uYqR8mDwB3nXvQ.eWcT7JkLmNpQrStUvWxYzAbCdEfGhIjK",
+    "email": "teacher10@university.edu",
+    "phone_number": "+79261000010",
+    "group_id": null,
+    "role": "teacher"
+  },
+  {
+    "username": "student_4280_01",
     "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
-    "email": "ivan.ivanov205@example.com",
-    "phone_number": "+79123455789",
+    "email": "student_4280_01@example.com",
+    "phone_number": "+79120000101",
+    "group_id": 1,
     "role": "student"
   },
   {
-    "username": "ivan_206",
+    "username": "student_4280_02",
     "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
-    "email": "ivan.ivanov206@example.com",
-    "phone_number": "+79123455789",
+    "email": "student_4280_02@example.com",
+    "phone_number": "+79120000102",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_03",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_03@example.com",
+    "phone_number": "+79120000103",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_04",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_04@example.com",
+    "phone_number": "+79120000104",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_05",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_05@example.com",
+    "phone_number": "+79120000105",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_06",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_06@example.com",
+    "phone_number": "+79120000106",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_07",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_07@example.com",
+    "phone_number": "+79120000107",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_08",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_08@example.com",
+    "phone_number": "+79120000108",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_09",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_09@example.com",
+    "phone_number": "+79120000109",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_10",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_10@example.com",
+    "phone_number": "+79120000110",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_11",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_11@example.com",
+    "phone_number": "+79120000111",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_12",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_12@example.com",
+    "phone_number": "+79120000112",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_13",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_13@example.com",
+    "phone_number": "+79120000113",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_14",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_14@example.com",
+    "phone_number": "+79120000114",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_15",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_15@example.com",
+    "phone_number": "+79120000115",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_16",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_16@example.com",
+    "phone_number": "+79120000116",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_17",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_17@example.com",
+    "phone_number": "+79120000117",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_18",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_18@example.com",
+    "phone_number": "+79120000118",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_19",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_19@example.com",
+    "phone_number": "+79120000119",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4280_20",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4280_20@example.com",
+    "phone_number": "+79120000120",
+    "group_id": 1,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_01",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_01@example.com",
+    "phone_number": "+79120000201",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_02",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_02@example.com",
+    "phone_number": "+79120000202",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_03",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_03@example.com",
+    "phone_number": "+79120000203",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_04",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_04@example.com",
+    "phone_number": "+79120000204",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_05",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_05@example.com",
+    "phone_number": "+79120000205",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_06",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_06@example.com",
+    "phone_number": "+79120000206",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_07",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_07@example.com",
+    "phone_number": "+79120000207",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_08",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_08@example.com",
+    "phone_number": "+79120000208",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_09",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_09@example.com",
+    "phone_number": "+79120000209",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_10",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_10@example.com",
+    "phone_number": "+79120000210",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_11",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_11@example.com",
+    "phone_number": "+79120000211",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_12",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_12@example.com",
+    "phone_number": "+79120000212",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_13",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_13@example.com",
+    "phone_number": "+79120000213",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_14",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_14@example.com",
+    "phone_number": "+79120000214",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_15",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_15@example.com",
+    "phone_number": "+79120000215",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_16",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_16@example.com",
+    "phone_number": "+79120000216",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_17",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_17@example.com",
+    "phone_number": "+79120000217",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_18",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_18@example.com",
+    "phone_number": "+79120000218",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_19",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_19@example.com",
+    "phone_number": "+79120000219",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4281_20",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4281_20@example.com",
+    "phone_number": "+79120000220",
+    "group_id": 2,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_01",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_01@example.com",
+    "phone_number": "+79120000301",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_02",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_02@example.com",
+    "phone_number": "+79120000302",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_03",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_03@example.com",
+    "phone_number": "+79120000303",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_04",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_04@example.com",
+    "phone_number": "+79120000304",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_05",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_05@example.com",
+    "phone_number": "+79120000305",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_06",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_06@example.com",
+    "phone_number": "+79120000306",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_07",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_07@example.com",
+    "phone_number": "+79120000307",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_08",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_08@example.com",
+    "phone_number": "+79120000308",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_09",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_09@example.com",
+    "phone_number": "+79120000309",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_10",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_10@example.com",
+    "phone_number": "+79120000310",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_11",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_11@example.com",
+    "phone_number": "+79120000311",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_12",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_12@example.com",
+    "phone_number": "+79120000312",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_13",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_13@example.com",
+    "phone_number": "+79120000313",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_14",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_14@example.com",
+    "phone_number": "+79120000314",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_15",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_15@example.com",
+    "phone_number": "+79120000315",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_16",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_16@example.com",
+    "phone_number": "+79120000316",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_17",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_17@example.com",
+    "phone_number": "+79120000317",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_18",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_18@example.com",
+    "phone_number": "+79120000318",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_19",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_19@example.com",
+    "phone_number": "+79120000319",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4282_20",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4282_20@example.com",
+    "phone_number": "+79120000320",
+    "group_id": 3,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_01",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_01@example.com",
+    "phone_number": "+79120000401",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_02",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_02@example.com",
+    "phone_number": "+79120000402",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_03",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_03@example.com",
+    "phone_number": "+79120000403",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_04",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_04@example.com",
+    "phone_number": "+79120000404",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_05",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_05@example.com",
+    "phone_number": "+79120000405",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_06",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_06@example.com",
+    "phone_number": "+79120000406",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_07",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_07@example.com",
+    "phone_number": "+79120000407",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_08",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_08@example.com",
+    "phone_number": "+79120000408",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_09",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_09@example.com",
+    "phone_number": "+79120000409",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_10",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_10@example.com",
+    "phone_number": "+79120000410",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_11",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_11@example.com",
+    "phone_number": "+79120000411",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_12",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_12@example.com",
+    "phone_number": "+79120000412",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_13",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_13@example.com",
+    "phone_number": "+79120000413",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_14",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_14@example.com",
+    "phone_number": "+79120000414",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_15",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_15@example.com",
+    "phone_number": "+79120000415",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_16",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_16@example.com",
+    "phone_number": "+79120000416",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_17",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_17@example.com",
+    "phone_number": "+79120000417",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_18",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_18@example.com",
+    "phone_number": "+79120000418",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_19",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_19@example.com",
+    "phone_number": "+79120000419",
+    "group_id": 4,
+    "role": "student"
+  },
+  {
+    "username": "student_4283_20",
+    "password": "$2a$10$XOPbrlUPQd5rOZKKV8ZGfuH/rJzAqF9s3qV7TjzKp6vUgN7eM3yIi",
+    "email": "student_4283_20@example.com",
+    "phone_number": "+79120000420",
+    "group_id": 4,
     "role": "student"
   }
 ]

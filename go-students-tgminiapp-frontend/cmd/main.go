@@ -8,7 +8,13 @@ import (
 	"os/signal"
 	"s2e2-s3e1/go-students-tgminiapp-frontend/app"
 	"s2e2-s3e1/go-students-tgminiapp-frontend/internal/config"
+	"s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/groups"
+	scheduleitem "s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/schedule_item"
+	subjects "s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/subjetcs"
 	repository "s2e2-s3e1/go-students-tgminiapp-frontend/internal/repository/user"
+	groups_service "s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/groups"
+	scheduleitem_service "s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/schedule_item"
+	subjects_service "s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/subjetcs"
 	service "s2e2-s3e1/go-students-tgminiapp-frontend/internal/service/user"
 	"s2e2-s3e1/go-students-tgminiapp-frontend/pkg/logger"
 	"s2e2-s3e1/go-students-tgminiapp-frontend/pkg/psql"
@@ -36,9 +42,16 @@ func main() {
 	logger.Info("successfully connected to the db")
 
 	userRepo := repository.NewRepo(db)
-	userService := service.NeUserService(userRepo, logger)
+	groupsRepo := groups.NewRepo(db)
+	subjectRepo := subjects.NewRepo(db)
+	scheduleItemRepo := scheduleitem.NewRepo(db)
 
-	app := app.NewApp(userService)
+	userService := service.NeUserService(userRepo, logger)
+	GroupsService := groups_service.NewUserService(groupsRepo, logger)
+	subjectService := subjects_service.NewUserService(subjectRepo, logger)
+	scheduleItemService := scheduleitem_service.NewScheduleItemService(scheduleItemRepo, logger)
+
+	app := app.NewApp(userService, GroupsService, subjectService, scheduleItemService)
 	app.ShowWelcomeWindow()
 	app.FyneApp.Run()
 }
